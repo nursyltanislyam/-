@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ДРБ Platform</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Основная навигация">
+        <div class="brand">
+          <span class="brand-mark">DRB</span>
+          <div>
+            <strong>ДРБ Platform</strong>
+            <span>FTTH / SWAP / GPON</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="navList"></nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>Данные обновлены: сегодня 09:40</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Единая цифровая платформа</p>
+            <h1 id="pageTitle">Executive Dashboard</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" title="Импорт данных" aria-label="Импорт данных">↑</button>
+            <button class="icon-button" type="button" title="Экспорт отчёта" aria-label="Экспорт отчёта">↓</button>
+            <button class="primary-button" type="button">+ Проект</button>
+          </div>
+        </header>
+
+        <section class="filters" aria-label="Фильтры">
+          <label>
+            Регион
+            <select id="regionFilter">
+              <option value="all">Все регионы</option>
+            </select>
+          </label>
+          <label>
+            Тип проекта
+            <select id="typeFilter">
+              <option value="all">Все типы</option>
+              <option value="FTTH">FTTH</option>
+              <option value="SWAP">SWAP</option>
+              <option value="GPON">GPON</option>
+            </select>
+          </label>
+          <label>
+            Статус
+            <select id="statusFilter">
+              <option value="all">Все статусы</option>
+              <option value="В работе">В работе</option>
+              <option value="Риск">Риск</option>
+              <option value="Завершён">Завершён</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="kpi-grid" id="kpiGrid" aria-label="Ключевые показатели"></section>
+
+        <section class="dashboard-grid">
+          <article class="panel map-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Карта Республики Казахстан</h2>
+                <p>Сводка выполнения по регионам</p>
+              </div>
+              <span class="badge">14 регионов</span>
+            </div>
+            <div class="region-map" id="regionMap"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Центр рисков</h2>
+                <p>Критичные отклонения и просрочки</p>
+              </div>
+              <span class="badge danger">Live</span>
+            </div>
+            <div class="risk-list" id="riskList"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid lower">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Проекты</h2>
+                <p>Портфель FTTH, SWAP и GPON</p>
+              </div>
+              <button class="ghost-button" type="button">Открыть реестр</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Проект</th>
+                    <th>Регион</th>
+                    <th>Тип</th>
+                    <th>Прогресс</th>
+                    <th>Срок</th>
+                    <th>Статус</th>
+                  </tr>
+                </thead>
+                <tbody id="projectRows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Оборудование и склады</h2>
+                <p>Закупки, остатки, дефицит</p>
+              </div>
+              <span class="badge">BI</span>
+            </div>
+            <div class="inventory" id="inventoryList"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="src/app.js"></script>
+  </body>
+</html>
